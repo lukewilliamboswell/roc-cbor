@@ -65,8 +65,8 @@ shape = Fuzz.map(
 		},
 )
 
-act : Fuzz.Generator(Act)
-act = Fuzz.map(
+any_act : Fuzz.Generator(Act)
+any_act = Fuzz.map(
 	{ pick: Fuzz.u8, k: kind }.Fuzz,
 	|g|
 		match g.pick % 4 {
@@ -238,7 +238,7 @@ test! = |g| {
 ## The property's value, from the input bytes: the generator reads them as its entropy, as roc-fuzz's own
 ## typed inputs do. The value type holds `Cbor` encoders, so it cannot have roc-fuzz's derived input format.
 input_of : List(U8) -> { sample : Sample, layout : Layout }
-input_of = |bytes| ({ sample: { shape, shapes: Fuzz.list(shape, 3), act, acts: Fuzz.list(act, 3) }.Fuzz, layout }.Fuzz)(Arbitrary.new(bytes)).value
+input_of = |bytes| ({ sample: { shape, shapes: Fuzz.list(shape, 3), act: any_act, acts: Fuzz.list(any_act, 3) }.Fuzz, layout }.Fuzz)(Arbitrary.new(bytes)).value
 
 ## An example input: the bytes 0 to 255, in order.
 ramp : List(U8)

@@ -771,13 +771,13 @@ test! = |input| {
 }
 
 ## The seed of the splits comes from the end of the input (8 bytes), the bytes to decode are the rest.
-input : Fuzz.Generator({ seed : U64, bytes : List(U8) })
-input = Fuzz.map2(Fuzz.u64, Fuzz.raw_bytes, |seed, bytes| { seed, bytes })
+any_input : Fuzz.Generator({ seed : U64, bytes : List(U8) })
+any_input = Fuzz.map2(Fuzz.u64, Fuzz.raw_bytes, |seed, bytes| { seed, bytes })
 
 ## The property's value, from the input bytes: the generator reads them as its entropy, as roc-fuzz's own
 ## typed inputs do. The value type holds `Cbor` encoders, so it cannot have roc-fuzz's derived input format.
 input_of : List(U8) -> { seed : U64, bytes : List(U8) }
-input_of = |bytes| (input)(Arbitrary.new(bytes)).value
+input_of = |bytes| (any_input)(Arbitrary.new(bytes)).value
 
 ## An example input: the bytes 0 to 255, in order.
 ramp : List(U8)

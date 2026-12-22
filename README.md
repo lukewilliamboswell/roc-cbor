@@ -26,7 +26,7 @@ Features:
 
 | Item | Value |
 | --- | --- |
-| Version | 0.6.3 (section "Changes"; 0.6.0 has a migration table from 0.5) |
+| Version | 0.6.4-rc.1, a release candidate (section "Changes"; 0.6.0 has a migration table from 0.5) |
 | Module | `Cbor` (public), with nested types such as `Cbor.Value`, `Cbor.Raw`, `Cbor.Bytes`, `Cbor.Reader`, `Cbor.Writer`, and the stream types `Cbor.Items`, `Cbor.Entries`, `Cbor.ByteChunks`, `Cbor.TextChunks` and `Cbor.StreamWriter` |
 | Dependencies | none |
 | Compiler | the Zig compiler (nightlies of 2026-11-08 or later: the codec contract with format-owned errors). CI and releases use `.roc-version` (`nightly-2026-11-14-a87808d`). |
@@ -860,6 +860,14 @@ The model is the same as the model of `Json`. A peer that reads JSON sees the sa
 | A `List(U8)` writes a byte string. A peer that needs an array of numbers needs `Cbor.U8Array`. | One form for bytes on write |
 
 ## Changes
+
+### 0.6.4-rc.1
+
+A release candidate for Roc nightlies from December 2026. The API, reads and encoded bytes are the same as in 0.6.3.
+
+| Change | Detail |
+| --- | --- |
+| Names | Four locals had the name of a top-level value declared further down. The nightlies warn about that, and `roc check` then exits with 2. The locals have new names. |
 
 ### 0.6.3
 
